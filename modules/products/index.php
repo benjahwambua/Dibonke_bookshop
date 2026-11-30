@@ -119,7 +119,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 <form method="post" action="store.php" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
 <div class="form-grid">
-<label>Barcode *<input id="productBarcode" name="barcode" type="text" maxlength="80" placeholder="Scan barcode or type it manually" autocomplete="off" inputmode="none"><small>Scan this first. The barcode will be saved with the product when you complete the form.</small></label>
+<label>Barcode (optional)<input id="productBarcode" name="barcode" type="text" maxlength="100" placeholder="Scan barcode or type it manually" autocomplete="off" inputmode="none"><small>Scan a barcode when the item has one; otherwise leave this blank.</small></label>
 <label>Product Name *<input name="product_name" required maxlength="160"></label>
 <label>Item Type<select id="newProductType" name="product_type"><option value="Book">Book</option><option value="Stationery">Stationery</option><option value="General" selected>General</option></select></label>
 <label id="newProductIsbnField">ISBN (optional for books)<input id="newProductIsbn" name="isbn" maxlength="20" placeholder="ISBN-10 or ISBN-13"></label>
