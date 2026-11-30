@@ -72,6 +72,56 @@ function normalizeProductType($value): string
 
 
 /**
+ * Normalize optional catalogue identifiers to the limits in the inherited
+ * products schema. Blank values remain NULL so unique indexes allow many
+ * products without a barcode.
+ */
+function normalizeProductSku($value): ?string
+{
+    $sku = trim((string)$value);
+    if ($sku === '') {
+        return null;
+    }
+    if (strlen($sku) > 80) {
+        throw new RuntimeException('SKU must be 80 characters or fewer.');
+    }
+    return $sku;
+}
+
+function normalizeProductBarcode($value): ?string
+{
+    $barcode = trim((string)$value);
+    if ($barcode === '') {
+        return null;
+    }
+    if (strlen($barcode) > 100) {
+        throw new RuntimeException('Barcode must be 100 characters or fewer.');
+    }
+    return $barcode;
+}
+
+/**
+ * Check identifiers before writing; the database unique indexes remain the
+ * final concurrency safeguard. Column names are restricted to a fixed list.
+ */
+function assertProductIdentifierAvailable(PDO $conn, string $column, ?string $value, int $excludeProductId = 0): void
+{
+    if (!in_array($column, ['sku', 'barcode'], true)) {
+        throw new LogicException('Unsupported product identifier column.');
+    }
+    if ($value === null || $value === '') {
+        return;
+    }
+
+    $stmt = $conn->prepare("SELECT id FROM products WHERE {$column} = ? AND id <> ? LIMIT 1");
+    $stmt->execute([$value, $excludeProductId]);
+    if ($stmt->fetchColumn()) {
+        $label = strtoupper($column);
+        throw new RuntimeException("That {$label} is already assigned to another product.");
+    }
+}
+
+/**
  * Generate a readable, unique SKU when staff leave the SKU field blank.
  * Existing/manual SKUs are never rewritten by this helper.
  */
