@@ -65,5 +65,18 @@ expectProductHelperException(
     'rejects a product type outside the retail catalogue'
 );
 
+checkProductHelper(normalizeProductSku('  BOOK-001  ') === 'BOOK-001', 'trims a manually entered SKU');
+checkProductHelper(normalizeProductSku('') === null, 'allows automatic SKU generation when SKU is blank');
+expectProductHelperException(
+    static function (): void { normalizeProductSku(str_repeat('S', 81)); },
+    'rejects an SKU longer than the database column'
+);
+checkProductHelper(normalizeProductBarcode('  0123456789  ') === '0123456789', 'trims a scanned barcode');
+checkProductHelper(normalizeProductBarcode('') === null, 'allows products without a barcode');
+expectProductHelperException(
+    static function (): void { normalizeProductBarcode(str_repeat('B', 101)); },
+    'rejects a barcode longer than the database column'
+);
+
 echo "\nProduct helper tests: {$passed} passed, {$failed} failed.\n";
 exit($failed === 0 ? 0 : 1);
