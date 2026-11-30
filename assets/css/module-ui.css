@@ -327,16 +327,9 @@ main.content .finance-tabs a{
 }
 main.content .finance-tabs a:hover{background:#fff;color:var(--db-navy)}
 main.content .finance-tabs a.active{background:var(--db-navy);color:#fff}
-main.content .filter-form{
-  display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0;
-}
 main.content .filter-form label{
   display:flex;flex-direction:column;gap:5px;min-width:120px;
   color:#526277;font-size:11px;font-weight:750;
-}
-main.content .filter-form input,main.content .filter-form select{
-  min-height:39px;padding:9px 11px;border:1px solid #d9e1e9;border-radius:8px;
-  background:#fff;color:var(--db-ink);font:inherit;font-size:12px;
 }
 main.content .panel form>label{
   display:block;margin:0 0 13px;color:#526277;font-size:11px;font-weight:750;
