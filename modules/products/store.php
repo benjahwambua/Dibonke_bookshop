@@ -63,8 +63,8 @@ try {
         throw new RuntimeException('Prices cannot be negative.');
     }
 
-    $skuInput = trim((string)($_POST['sku'] ?? ''));
-    $barcode = trim((string)($_POST['barcode'] ?? '')) ?: null;
+    $skuInput = normalizeProductSku($_POST['sku'] ?? '') ?? '';
+    $barcode = normalizeProductBarcode($_POST['barcode'] ?? '');
     $unit = trim((string)($_POST['unit'] ?? 'Piece')) ?: 'Piece';
     $purchaseUnit = trim((string)($_POST['purchase_unit'] ?? ''));
     $allowedUnits = ['Piece','Pack','Box','Carton','Dozen','Ream','Set','Pair','Bottle','Roll','Bundle','Packet','Kilogram','Gram','Litre','Millilitre','Metre','Centimetre','Unit'];
@@ -92,11 +92,8 @@ try {
 
     // Generate a readable SKU only when the user has not supplied one.
     $sku = $skuInput !== '' ? $skuInput : generateProductSku($conn, $productType, $name);
-    $skuCheck = $conn->prepare('SELECT id FROM products WHERE sku = ? LIMIT 1');
-    $skuCheck->execute([$sku]);
-    if ($skuCheck->fetchColumn()) {
-        throw new RuntimeException('That SKU is already in use. Enter a different SKU or leave the field blank for automatic generation.');
-    }
+    assertProductIdentifierAvailable($conn, 'sku', $sku);
+    assertProductIdentifierAvailable($conn, 'barcode', $barcode);
 
     // Resolve typed category and publisher names. New master records are created
     // in the same transaction as the product so they never become orphaned.
@@ -250,8 +247,18 @@ try {
     }
     deleteProductImage($uploadedProductImage);
 
-    if ($e instanceof PDOException && $e->getCode() === '23000' && strpos($e->getMessage(), 'uq_products_isbn') !== false) {
-        $_SESSION['product_flash'] = 'That ISBN is already assigned to another product.';
+    if ($e instanceof PDOException && $e->getCode() === '23000') {
+        $databaseMessage = strtolower($e->getMessage());
+        if (strpos($databaseMessage, 'uq_products_isbn') !== false || strpos($databaseMessage, 'isbn') !== false) {
+            $_SESSION['product_flash'] = 'That ISBN is already assigned to another product.';
+        } elseif (strpos($databaseMessage, 'barcode') !== false) {
+            $_SESSION['product_flash'] = 'That barcode is already assigned to another product.';
+        } elseif (strpos($databaseMessage, 'sku') !== false) {
+            $_SESSION['product_flash'] = 'That SKU is already assigned to another product.';
+        } else {
+            error_log('Dibonke product creation failed: ' . $e->getMessage());
+            $_SESSION['product_flash'] = 'Product could not be saved. Check the database setup and application error log.';
+        }
     } else {
         error_log('Dibonke product creation failed: ' . $e->getMessage());
         $_SESSION['product_flash'] = $e instanceof RuntimeException
