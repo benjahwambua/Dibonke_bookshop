@@ -31,6 +31,13 @@ function expectProductHelperException(callable $callback, string $message): void
 checkProductHelper(normalizeProductIsbn('0306406152') === '0306406152', 'accepts a valid ISBN-10');
 checkProductHelper(normalizeProductIsbn('9780306406157') === '9780306406157', 'accepts a valid ISBN-13');
 checkProductHelper(normalizeProductIsbn('978-0-306-40615-7') === '9780306406157', 'normalizes ISBN separators');
+checkProductHelper(normalizeProductIsbn('080442957X') === '080442957X', 'accepts a valid ISBN-10 ending in X');
+checkProductHelper(normalizeProductIsbn('080442957x') === '080442957X', 'normalizes a lowercase ISBN-10 x check digit');
+checkProductHelper(normalizeProductIsbn('9791234567896') === '9791234567896', 'accepts a valid 979-prefix ISBN-13');
+expectProductHelperException(
+    static function (): void { normalizeProductIsbn('0804429579'); },
+    'rejects an ISBN-10 with an invalid check digit'
+);
 checkProductHelper(normalizeProductIsbn('') === null, 'allows a blank optional ISBN');
 checkProductHelper(normalizeProductIsbnForType('', 'Stationery') === null, 'allows stationery without an ISBN');
 checkProductHelper(normalizeProductIsbnForType('9780306406157', 'Book') === '9780306406157', 'allows a valid ISBN for a book');
