@@ -35,7 +35,7 @@ Before a fresh installation can be declared ready, the project still needs to:
 | `dibonke_internal_inventory_use_accounting.sql` | Dedicated expense account mapping for rolls issued for internal use | Requires `accounts` and `accounting_mappings`; apply after the double-entry accounting migrations |
 | `dibonke_products_inventory_preflight.sql` | Read-only check of product, POS, purchase and stock-ledger dependencies | Run with the target Dibonke database selected |
 
-The preflight script performs SELECTs against `information_schema` only. It does not create or alter tables and is safe to use before planning migrations. Missing columns or foreign keys must be reconciled deliberately; do not apply one-off ALTER statements to a live database.
+The preflight script is read-only: it uses SELECTs against `information_schema` and the selected database, and does not create, alter, or delete data. It checks book metadata and role-permission dependencies, reports purchase-order/goods-receipt tables, lists optional multi-store tables separately, and reports duplicate SKU, barcode and ISBN values before unique-key migrations. It does not repair duplicate identifiers. Missing columns, duplicate identifiers or foreign keys must be reconciled deliberately; do not apply one-off ALTER statements to a live database.
 
 ## Products and inventory contract
 
