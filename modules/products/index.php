@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isbnField) isbnField.hidden = !isBook;
         if (isbnInput) {
             isbnInput.disabled = !isBook;
-            if (!isBook) isbnInput.value = '';
+            // Keep the value while toggling item type; a disabled input is not submitted.
         }
     };
     if (productType) productType.addEventListener('change', syncIsbnField);
