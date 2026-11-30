@@ -27,7 +27,30 @@ FROM (
     SELECT 'supplier_payments' UNION ALL
     SELECT 'settings' UNION ALL
     SELECT 'activity_logs' UNION ALL
-    SELECT 'mpesa_transactions'
+    SELECT 'mpesa_transactions' UNION ALL
+    SELECT 'roles' UNION ALL
+    SELECT 'role_permissions' UNION ALL
+    SELECT 'purchase_orders' UNION ALL
+    SELECT 'purchase_order_items' UNION ALL
+    SELECT 'goods_receipts' UNION ALL
+    SELECT 'goods_receipt_items'
+) AS req
+LEFT JOIN information_schema.TABLES t
+       ON t.TABLE_SCHEMA = DATABASE()
+      AND t.TABLE_NAME = req.table_name
+ORDER BY req.table_name;
+
+-- 1b) Optional multi-store tables. These are used only when Store Operations
+--     is installed; their absence does not block the single-store catalogue.
+SELECT req.table_name,
+       CASE WHEN t.TABLE_NAME IS NULL THEN 'NOT INSTALLED' ELSE 'PRESENT' END AS table_status
+FROM (
+    SELECT 'stores' AS table_name UNION ALL
+    SELECT 'store_stock' UNION ALL
+    SELECT 'store_transfers' UNION ALL
+    SELECT 'store_transfer_items' UNION ALL
+    SELECT 'store_daily_sessions' UNION ALL
+    SELECT 'store_daily_items'
 ) AS req
 LEFT JOIN information_schema.TABLES t
        ON t.TABLE_SCHEMA = DATABASE()
@@ -45,6 +68,8 @@ SELECT req.table_name,
 FROM (
     SELECT 'products' AS table_name, 'id' AS column_name UNION ALL
     SELECT 'products', 'product_name' UNION ALL
+    SELECT 'products', 'author' UNION ALL
+    SELECT 'products', 'publisher' UNION ALL
     SELECT 'products', 'product_type' UNION ALL
     SELECT 'products', 'isbn' UNION ALL
     SELECT 'products', 'category' UNION ALL
@@ -80,6 +105,15 @@ FROM (
     SELECT 'suppliers', 'status' UNION ALL
     SELECT 'users', 'id' UNION ALL
     SELECT 'users', 'full_name' UNION ALL
+    SELECT 'roles', 'id' UNION ALL
+    SELECT 'roles', 'role_code' UNION ALL
+    SELECT 'roles', 'role_name' UNION ALL
+    SELECT 'role_permissions', 'role_id' UNION ALL
+    SELECT 'role_permissions', 'module_key' UNION ALL
+    SELECT 'role_permissions', 'can_view' UNION ALL
+    SELECT 'role_permissions', 'can_create' UNION ALL
+    SELECT 'role_permissions', 'can_edit' UNION ALL
+    SELECT 'role_permissions', 'can_delete' UNION ALL
     SELECT 'price_lists', 'id' UNION ALL
     SELECT 'price_lists', 'code' UNION ALL
     SELECT 'price_lists', 'status' UNION ALL
@@ -226,6 +260,30 @@ WHERE TABLE_SCHEMA = DATABASE()
   AND TABLE_NAME IN ('products', 'product_prices', 'price_lists', 'sale_items', 'purchase_items')
 GROUP BY TABLE_NAME, INDEX_NAME, NON_UNIQUE
 ORDER BY TABLE_NAME, INDEX_NAME;
+
+-- 4b) Report duplicate identifiers before relying on scanner lookup or
+--     applying unique-key migrations. This query does not modify any rows.
+SELECT identifier_type, identifier_value, duplicate_count
+FROM (
+    SELECT 'SKU' AS identifier_type, sku AS identifier_value, COUNT(*) AS duplicate_count
+    FROM products
+    WHERE sku IS NOT NULL AND TRIM(sku) <> ''
+    GROUP BY sku
+    HAVING COUNT(*) > 1
+    UNION ALL
+    SELECT 'Barcode', barcode, COUNT(*)
+    FROM products
+    WHERE barcode IS NOT NULL AND TRIM(barcode) <> ''
+    GROUP BY barcode
+    HAVING COUNT(*) > 1
+    UNION ALL
+    SELECT 'ISBN', isbn, COUNT(*)
+    FROM products
+    WHERE isbn IS NOT NULL AND TRIM(isbn) <> ''
+    GROUP BY isbn
+    HAVING COUNT(*) > 1
+) AS duplicate_identifiers
+ORDER BY identifier_type, identifier_value;
 
 -- 5) Inspect catalogue, price, transaction and stock foreign keys.
 SELECT k.TABLE_NAME,
