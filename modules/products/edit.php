@@ -425,7 +425,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
             if (isbnField) isbnField.hidden = !isBook;
             if (isbnInput) {
                 isbnInput.disabled = !isBook;
-                if (!isBook) isbnInput.value = '';
+                // Preserve the value if the user switches back to Book before saving.
             }
         };
         if (productType) productType.addEventListener('change', syncIsbnField);
