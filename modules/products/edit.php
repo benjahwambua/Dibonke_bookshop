@@ -75,8 +75,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new RuntimeException('Prices cannot be negative.');
         }
 
-        $skuInput = trim((string)($_POST['sku'] ?? ''));
-        $barcode = trim((string)($_POST['barcode'] ?? '')) ?: null;
+        $skuInput = normalizeProductSku($_POST['sku'] ?? '') ?? '';
+        $barcode = normalizeProductBarcode($_POST['barcode'] ?? '');
         $unit = trim((string)($_POST['unit'] ?? 'Piece')) ?: 'Piece';
         $purchaseUnit = trim((string)($_POST['purchase_unit'] ?? ''));
         $allowedUnits = ['Piece','Pack','Box','Carton','Dozen','Ream','Set','Pair','Bottle','Roll','Bundle','Packet','Kilogram','Gram','Litre','Millilitre','Metre','Centimetre','Unit'];
@@ -117,11 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Keep an existing/manual SKU; generate one only when this field is blank.
         $sku = $skuInput !== '' ? $skuInput : generateProductSku($conn, $productType, $name, $id);
-        $skuCheck = $conn->prepare('SELECT id FROM products WHERE sku = ? AND id <> ? LIMIT 1');
-        $skuCheck->execute([$sku, $id]);
-        if ($skuCheck->fetchColumn()) {
-            throw new RuntimeException('That SKU is already in use. Enter a different SKU or leave the field blank for automatic generation.');
-        }
+        assertProductIdentifierAvailable($conn, 'sku', $sku, $id);
+        assertProductIdentifierAvailable($conn, 'barcode', $barcode, $id);
 
         // Resolve category, publisher and supplier from the names typed by the user.
         // New records are created inside the same transaction as the product update.
@@ -247,8 +244,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $conn->rollBack();
         }
 
-        if ($e instanceof PDOException && $e->getCode() === '23000' && strpos($e->getMessage(), 'uq_products_isbn') !== false) {
-            $error = 'That ISBN is already assigned to another product.';
+        if ($e instanceof PDOException && $e->getCode() === '23000') {
+            $databaseMessage = strtolower($e->getMessage());
+            if (strpos($databaseMessage, 'uq_products_isbn') !== false || strpos($databaseMessage, 'isbn') !== false) {
+                $error = 'That ISBN is already assigned to another product.';
+            } elseif (strpos($databaseMessage, 'barcode') !== false) {
+                $error = 'That barcode is already assigned to another product.';
+            } elseif (strpos($databaseMessage, 'sku') !== false) {
+                $error = 'That SKU is already assigned to another product.';
+            } else {
+                error_log('Dibonke product update failed: ' . $e->getMessage());
+                $error = 'The product could not be updated. Check the database setup and application error log.';
+            }
         } else {
             error_log('Dibonke product update failed: ' . $e->getMessage());
             $error = $e instanceof RuntimeException
