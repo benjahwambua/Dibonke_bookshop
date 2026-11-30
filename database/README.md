@@ -56,7 +56,7 @@ The POS also reads `customers`, `sales`, `settings` and `activity_logs`. Purchas
 ### Product identifiers and pricing
 
 - ISBN is optional and intended for books. ISBN-10 and ISBN-13 check digits are validated; spaces and hyphens are removed before storage so equivalent formatted ISBNs resolve to the same unique value.
-- SKU and barcode remain available for books, stationery and other retail items.
+- SKU is generated when omitted; manually entered SKUs are limited to 80 characters. Barcode is optional and limited to 100 characters. Both identifiers are checked for duplicates in the application and protected by the inherited unique indexes; the read-only identifier audit helps identify legacy duplicates before migration or import.
 - Categories are flexible and maintained separately from the broad product type.
 - Buying price is the purchase-cost reference; selling price is the standard retail price; wholesale price is optional and is synchronized to the Wholesale price list when configured.
 - The Standard price list is required by product creation and the POS. Wholesale pricing requires an active Wholesale price list.
