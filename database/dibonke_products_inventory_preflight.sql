@@ -261,29 +261,9 @@ WHERE TABLE_SCHEMA = DATABASE()
 GROUP BY TABLE_NAME, INDEX_NAME, NON_UNIQUE
 ORDER BY TABLE_NAME, INDEX_NAME;
 
--- 4b) Report duplicate identifiers before relying on scanner lookup or
---     applying unique-key migrations. This query does not modify any rows.
-SELECT identifier_type, identifier_value, duplicate_count
-FROM (
-    SELECT 'SKU' AS identifier_type, sku AS identifier_value, COUNT(*) AS duplicate_count
-    FROM products
-    WHERE sku IS NOT NULL AND TRIM(sku) <> ''
-    GROUP BY sku
-    HAVING COUNT(*) > 1
-    UNION ALL
-    SELECT 'Barcode', barcode, COUNT(*)
-    FROM products
-    WHERE barcode IS NOT NULL AND TRIM(barcode) <> ''
-    GROUP BY barcode
-    HAVING COUNT(*) > 1
-    UNION ALL
-    SELECT 'ISBN', isbn, COUNT(*)
-    FROM products
-    WHERE isbn IS NOT NULL AND TRIM(isbn) <> ''
-    GROUP BY isbn
-    HAVING COUNT(*) > 1
-) AS duplicate_identifiers
-ORDER BY identifier_type, identifier_value;
+-- 4b) After the products table is confirmed present, run the separate
+--     database/dibonke_product_identifier_audit.sql file. It reports duplicate
+--     SKU, barcode and ISBN values without changing records.
 
 -- 5) Inspect catalogue, price, transaction and stock foreign keys.
 SELECT k.TABLE_NAME,
