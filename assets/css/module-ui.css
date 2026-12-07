@@ -353,3 +353,27 @@ main.content .btn-compact{min-height:35px;padding:7px 10px}
   main.content .filter-form label,main.content .filter-form .btn{width:100%;min-width:0}
   main.content .inline-status-form{min-width:175px}
 }
+
+
+/* Analytics charts and valuation history */
+main.content .analytics-filter{margin:12px 0 18px}
+main.content .analytics-filter label{display:flex;flex-direction:column;gap:5px;color:#526277;font-size:11px;font-weight:750}
+main.content .analytics-filter input{min-height:39px;padding:9px 11px;border:1px solid #d9e1e9;border-radius:8px;background:#fff;color:var(--db-ink);font:inherit;font-size:12px}
+main.content .analytics-chart{height:300px;display:flex;align-items:flex-end;gap:4px;padding:10px 0;border-bottom:1px solid var(--db-border);overflow:hidden}
+main.content .analytics-chart-bar{position:relative;flex:1;min-width:5px;background:var(--db-navy);border-radius:4px 4px 0 0}
+main.content .analytics-rows{display:grid;gap:12px}
+main.content .analytics-row{display:grid;grid-template-columns:minmax(140px,180px) minmax(0,1fr) minmax(90px,120px);gap:12px;align-items:center}
+main.content .analytics-track{height:14px;border-radius:10px;background:#e8edf2;overflow:hidden}
+main.content .analytics-fill{height:100%;border-radius:inherit;background:#238567}
+main.content .valuation-panel{margin:14px 0}
+main.content .valuation-form{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+main.content .valuation-form label{display:flex;flex-direction:column;gap:6px;color:#526277;font-size:11px;font-weight:750}
+main.content .valuation-form input{min-height:39px;min-width:min(260px,100%);padding:9px 11px;border:1px solid #d9e1e9;border-radius:8px;background:#fff;color:var(--db-ink);font:inherit;font-size:12px}
+main.content .valuation-panel .table{min-width:760px}
+main.content .valuation-panel .table .num{text-align:right;white-space:nowrap}
+@media(max-width:700px){
+ main.content .analytics-chart{height:220px}
+ main.content .analytics-row{grid-template-columns:minmax(0,1fr);gap:6px}
+ main.content .valuation-form label,main.content .valuation-form .btn{width:100%}
+ main.content .valuation-form input{width:100%;min-width:0}
+}
