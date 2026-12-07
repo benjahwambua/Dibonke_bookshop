@@ -2,20 +2,21 @@
 
 ## Installation status
 
-The repository does **not yet contain a verified, complete fresh-install base schema**. The inherited SQL files are extensions and cannot be treated as a standalone database installation.
+`base_schema.sql` now defines the core Dibonke tables and starter records. It is a reconciled draft for a new empty development database, **not yet a verified fresh-install release**: SQL import, foreign-key validation and end-to-end module tests against MariaDB are still required.
 
 Use a separate development database named `dibonke_bookshop_db`. Do not point Dibonke at the source application's database or import live customer records.
 
 Before a fresh installation can be declared ready, the project still needs to:
-1. Define one canonical Dibonke base schema for every module.
-2. Reconcile all PHP queries, inserts, updates, indexes and foreign keys against that schema.
-3. Keep only Dibonke retail terminology and safe setup defaults.
-4. Import the schema into a newly created empty MariaDB database.
-5. Run module workflows and transaction tests against that clean database.
+1. Reconcile remaining PHP queries, inserts, updates, indexes and foreign keys against `base_schema.sql` and its ordered extensions.
+2. Review the initial user roles and bootstrap process.
+3. Import into a newly created empty MariaDB database.
+4. Run module workflows and transaction tests against that clean database.
 
 ## Current SQL files
 
 | File | Purpose | Important dependency |
+|---|---|---|
+| `base_schema.sql` | Core Dibonke tables and starter settings/categories, including the current Products fields | Import first into a new, empty `dibonke_bookshop_db` database |
 |---|---|---|
 | `dibonke_products_inventory.sql` | Additive product type and ISBN extension | Requires an existing `products` table |
 | `dibonke_book_metadata.sql` | Adds separate optional author and publisher fields for book catalogue records | Apply after `dibonke_products_inventory.sql`; requires `products` and its ISBN column |
@@ -37,6 +38,17 @@ Before a fresh installation can be declared ready, the project still needs to:
 | `dibonke_product_identifier_audit.sql` | Read-only duplicate SKU, barcode and normalized ISBN report plus existing identifier-index review | Run only after the `products` table exists; review duplicates before planning unique indexes |
 
 The preflight script is read-only: it uses SELECTs against `information_schema` and does not create, alter, or delete data. It checks book metadata and role-permission dependencies, reports purchase-order/goods-receipt tables, and lists optional multi-store tables separately. After confirming that `products` exists, run `dibonke_product_identifier_audit.sql` to report duplicate SKU, barcode and normalized ISBN values and inspect existing identifier indexes. Neither script repairs or deletes records. Missing columns, duplicate identifiers or foreign keys must be reconciled deliberately; do not apply one-off ALTER statements to a live database.
+
+## Fresh-install import order
+
+1. Create a new empty MariaDB database named `dibonke_bookshop_db` with `utf8mb4`.
+2. Import `base_schema.sql` first.
+3. Import `price_lists.sql`.
+4. Import `supply_chain_mpesa.sql`.
+5. Apply remaining Dibonke extensions in their documented dependency order; inspect the schema first and do not blindly re-import non-idempotent migrations.
+6. Create the initial administrator with `php database/create_super_admin.php` from the project root. The helper is CLI-only and prompts for the password; never commit generated credentials.
+
+The base `products` table includes product type, optional ISBN/author/publisher, flexible category references, SKU/barcode, sale and purchase units, package conversion, stock and reorder quantities, prices and optional image path. `dibonke_products_inventory.sql` adds the unique ISBN index when applied.
 
 ## Products and inventory contract
 
