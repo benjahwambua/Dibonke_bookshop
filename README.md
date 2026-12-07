@@ -23,8 +23,10 @@ The application is being adapted for a general bookshop and retail operation. It
 2. Place this repository in `C:\xampp\htdocs\dibonke_bookshop`.
 3. Create a MySQL database named `dibonke_bookshop_db`.
 4. Review `config/db.php` and update credentials if your local setup differs.
-5. Import the SQL scripts in `database/` after reviewing their dependencies.
-6. Open `http://localhost/dibonke_bookshop/`.
+5. Import `database/base_schema.sql` into the empty database first, then import `database/price_lists.sql` and `database/supply_chain_mpesa.sql` in that order.
+6. Apply the remaining Dibonke migrations according to `database/README.md`.
+7. Create the initial administrator from the project root with `php database/create_super_admin.php` (CLI only; password is prompted, not stored in the repo).
+8. Open `http://localhost/dibonke_bookshop/`.
 
 > The initial repository copy is an architectural starting point, not a claim that all alcohol-distribution terminology and workflows have already been converted. The next development stage is to adapt and validate each module for bookshop and general retail use.
 
@@ -42,4 +44,4 @@ The current user and operations guide is available at [docs/DIBONKE_USER_MANUAL.
 
 See [docs/DOCKER.md](docs/DOCKER.md) for the PHP/Apache + MariaDB Docker Compose setup, environment configuration, database import/backup and deployment hardening checklist.
 
-**Database setup warning:** the repository currently does not include a verified complete fresh-install base schema. Docker starts the application and database services, but you must import a compatible Dibonke development database or prepare and validate the canonical schema first. Do not use a production database for initial Docker testing.
+**Database setup warning:** `database/base_schema.sql` now provides the core schema draft, but it has not yet been imported and validated against a clean MariaDB instance. Docker starts the application and database services; it does not itself verify schema compatibility. Do not use a production database for initial testing.
