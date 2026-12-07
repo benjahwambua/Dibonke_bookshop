@@ -17,7 +17,6 @@ Before a fresh installation can be declared ready, the project still needs to:
 | File | Purpose | Important dependency |
 |---|---|---|
 | `base_schema.sql` | Core Dibonke tables and starter settings/categories, including the current Products fields | Import first into a new, empty `dibonke_bookshop_db` database |
-|---|---|---|
 | `dibonke_products_inventory.sql` | Additive product type and ISBN extension | Requires an existing `products` table |
 | `dibonke_book_metadata.sql` | Adds separate optional author and publisher fields for book catalogue records | Apply after `dibonke_products_inventory.sql`; requires `products` and its ISBN column |
 | `dibonke_product_images.sql` | Adds the optional `products.image_path` column used by product image uploads and POS/catalogue thumbnails | Requires an existing `products` table; idempotent column check |
