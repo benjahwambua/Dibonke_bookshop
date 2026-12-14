@@ -58,8 +58,9 @@ require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/sidebar.php';
 ?>
 <main class="content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="<?= BASE_URL ?>/modules/products/index.php">Catalogue</a><span aria-hidden="true">/</span><span class="current">Inventory Overview</span></nav>
 
-    <div class="inventory-head">
+    <div class="page-head">
         <div>
             <h1>Inventory Overview</h1>
             <p>See what is in stock, what is running low and what needs replenishing.</p>
