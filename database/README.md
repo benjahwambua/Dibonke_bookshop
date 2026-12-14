@@ -21,7 +21,8 @@ Before a fresh installation can be declared ready, the project still needs to:
 | `dibonke_book_metadata.sql` | Adds separate optional author and publisher fields for book catalogue records | Apply after `dibonke_products_inventory.sql`; requires `products` and its ISBN column |
 | `dibonke_product_images.sql` | Adds the optional `products.image_path` column used by product image uploads and POS/catalogue thumbnails | Requires an existing `products` table; idempotent column check |
 | `price_lists.sql` | Standard/wholesale price lists and product price tiers | Requires `products`, `customers` and `sales` |
-| `supply_chain_mpesa.sql` | Purchase orders, goods receipts, supplier payments and M-PESA transaction storage | Requires base `users`, `suppliers` and `settings` tables |\n| `dibonke_goods_receiving_scanner.sql` | Adds supplier invoice date/total fields and grants Manager/Storekeeper receiving permissions | Requires `goods_receipts`, `roles` and `role_permissions` |
+| `supply_chain_mpesa.sql` | Purchase orders, goods receipts, supplier payments and M-PESA transaction storage | Requires base `users`, `suppliers` and `settings` tables |
+| `dibonke_goods_receiving_scanner.sql` | Adds supplier invoice date/total fields and grants Manager/Storekeeper receiving permissions | Requires `goods_receipts`, `roles` and `role_permissions` |
 | `dibonke_expense_categories_seed.sql` | Creates and seeds the expense category master used by expense entry and category-level accounting mappings | No additional dependency beyond the selected Dibonke database |
 | `dibonke_accounting_hr.sql` | Creates the Chart of Accounts and HR foundation | Requires existing `roles` and `role_permissions` |
 | `dibonke_double_entry_accounting.sql` | Creates journal headers and lines, with journal, ledger and trial-balance permissions | Requires `accounts` from `dibonke_accounting_hr.sql` |
