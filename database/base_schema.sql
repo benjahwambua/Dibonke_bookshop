@@ -117,6 +117,7 @@ CREATE TABLE IF NOT EXISTS products (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE KEY uq_products_sku (sku),
     UNIQUE KEY uq_products_barcode (barcode),
+    UNIQUE KEY uq_products_isbn (isbn),
     INDEX idx_products_name (product_name),
     INDEX idx_products_status (status),
     INDEX idx_products_category (category_id),
