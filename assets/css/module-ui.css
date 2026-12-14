@@ -377,3 +377,16 @@ main.content .valuation-panel .table .num{text-align:right;white-space:nowrap}
  main.content .valuation-form label,main.content .valuation-form .btn{width:100%}
  main.content .valuation-form input{width:100%;min-width:0}
 }
+
+/* Inventory overview compatibility with the shared module components. */
+main.content .inventory-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+main.content .inventory-note{margin:12px 2px;color:var(--db-muted);font-size:11px;line-height:1.6}
+main.content .inventory-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap}
+main.content .inventory-status.out{background:#fff0f0;color:#b42318}
+main.content .inventory-status.low{background:#fff5df;color:#94620c}
+main.content .inventory-status.ok{background:#eaf7f0;color:#176b48}
+main.content .inventory-stat{min-width:0;padding:17px 18px;border:1px solid var(--db-border);border-radius:var(--db-radius);background:#fff;box-shadow:var(--db-shadow)}
+main.content .inventory-stat span{display:block;color:var(--db-muted);font-size:11px;font-weight:700}
+main.content .inventory-stat strong{display:block;margin-top:7px;color:var(--db-navy);font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}
+@media(max-width:900px){main.content .inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){main.content .inventory-stats{grid-template-columns:1fr}}
