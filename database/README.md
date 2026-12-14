@@ -43,10 +43,11 @@ The preflight script is read-only: it uses SELECTs against `information_schema` 
 
 1. Create a new empty MariaDB database named `dibonke_bookshop_db` with `utf8mb4`.
 2. Import `base_schema.sql` first.
-3. Import `price_lists.sql`.
-4. Import `supply_chain_mpesa.sql`.
-5. Apply remaining Dibonke extensions in their documented dependency order; inspect the schema first and do not blindly re-import non-idempotent migrations.
-6. Create the initial administrator with `php database/create_super_admin.php` from the project root. The helper is CLI-only and prompts for the password; never commit generated credentials.
+3. Import `dibonke_products_inventory.sql` (idempotent; the base schema already includes the product type, ISBN column and unique ISBN index).
+4. Import `price_lists.sql`.
+5. Import `supply_chain_mpesa.sql`.
+6. Apply remaining Dibonke extensions in their documented dependency order; inspect the schema first and do not blindly re-import non-idempotent migrations.
+7. Create the initial administrator with `php database/create_super_admin.php` from the project root. The helper is CLI-only and prompts for the password; never commit generated credentials.
 
 The base `products` table includes product type, optional ISBN/author/publisher, flexible category references, SKU/barcode, sale and purchase units, package conversion, stock and reorder quantities, prices and optional image path. `dibonke_products_inventory.sql` adds the unique ISBN index when applied.
 
