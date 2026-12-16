@@ -70,7 +70,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
 <nav class="breadcrumbs" aria-label="Breadcrumb"><span class="current">Catalogue</span><span aria-hidden="true">/</span><span class="current">Products</span></nav>
 <div class="page-head">
  <div><h1>Products Inventory</h1><p class="muted">Manage products, pricing, stock and suppliers.</p></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-light" href="<?=BASE_URL?>/modules/products/import.php"><i class="fas fa-file-excel"></i> Import from Excel</a><button class="btn btn-primary" type="button" onclick="openProductModal()"><i class="fas fa-plus"></i> Add Product</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><?php if(hasModulePermission('products','create')): ?><a class="btn btn-light" href="<?=BASE_URL?>/modules/products/import.php"><i class="fas fa-file-excel"></i> Import from Excel</a><?php endif; ?><button class="btn btn-primary" type="button" onclick="openProductModal()"><i class="fas fa-plus"></i> Add Product</button></div>
  <div style="display:flex;gap:7px;flex-wrap:wrap"><a class="btn btn-light" href="<?=BASE_URL?>/modules/categories/index.php">Manage Categories</a><a class="btn btn-light" href="<?=BASE_URL?>/modules/brands/index.php">Manage Brands</a><a class="btn btn-light" href="<?=BASE_URL?>/modules/suppliers/index.php">Manage Suppliers</a><a class="btn btn-light" href="<?=BASE_URL?>/modules/price_lists/index.php">Manage Price Lists</a><?php if(hasModulePermission('products','edit')): ?><a class="btn btn-light" href="<?=BASE_URL?>/modules/products/book_covering.php">Book Covering Setup</a><?php endif; ?></div>
 </div>
 
