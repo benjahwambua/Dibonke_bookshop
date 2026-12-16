@@ -168,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $saleUnit = ($values['sale unit'] ?? '') ?: 'Piece';
                     $purchaseUnit = ($values['purchase unit'] ?? '') ?: $saleUnit;
                     if (!in_array($saleUnit, $allowedUnits, true) || !in_array($purchaseUnit, $allowedUnits, true)) throw new RuntimeException('Sale Unit or Purchase Unit is not in the supported unit list.');
-                    $units = importNumber($values['units per purchase'] ?? '1', 'Units per Purchase', true);
+                    $units = importNumber((($values['units per purchase'] ?? '') ?: '1'), 'Units per Purchase', true);
                     if ($units < 1) throw new RuntimeException('Units per Purchase must be at least 1.');
                     $buy = importNumber($values['buying price'] ?? null, 'Buying Price');
                     $sell = importNumber($values['retail selling price'] ?? null, 'Retail Selling Price');
@@ -227,6 +227,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $normalId = (int)$conn->query("SELECT id FROM price_lists WHERE code='normal' AND status='Active' LIMIT 1")->fetchColumn();
             $wholesaleId = (int)$conn->query("SELECT id FROM price_lists WHERE code='wholesale' AND status='Active' LIMIT 1")->fetchColumn();
             if ($normalId <= 0) throw new RuntimeException('The active Standard price list is missing.');
+            if (array_sum(array_column($validRows,'wholesale_price')) > 0 && $wholesaleId <= 0) throw new RuntimeException('The active Wholesale price list is missing.');
             $hasStoreId = (bool)$conn->query("SHOW COLUMNS FROM stock_movements LIKE 'store_id'")->fetchColumn();
             $mainStoreId = $hasStoreId ? (int)$conn->query("SELECT id FROM stores WHERE store_code='MAIN' LIMIT 1")->fetchColumn() : 0;
             if ($hasStoreId && $mainStoreId <= 0 && array_sum(array_column($validRows,'stock_quantity')) > 0) throw new RuntimeException('Main Store is missing. Complete the Store Operations setup before importing opening stock.');
