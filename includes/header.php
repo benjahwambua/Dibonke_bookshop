@@ -36,6 +36,28 @@ $userInitial = strtoupper(substr(trim($userName), 0, 1)) ?: 'U';
         .mobile-sidebar-backdrop{display:none}
         @media(max-width:900px){.top-header{padding:0 18px}.header-date{display:none}.content{padding:24px 20px}}
         @media(max-width:768px){.header-title-wrapper{display:none}.top-header{padding:0 13px;gap:10px}.header-left-group{gap:10px}.header-right{gap:8px}.user-name{display:none}.header-user{padding:5px}.btn-logout{width:36px;height:36px;justify-content:center;padding:0;font-size:0}.btn-logout i{font-size:14px}.content{margin-left:0;padding:22px 15px 28px}.layout{min-height:calc(100vh - var(--app-topbar-height))}.mobile-sidebar-backdrop.is-visible{display:block;position:fixed;inset:var(--app-topbar-height) 0 0;background:rgba(15,23,42,.42);z-index:990}}
+
+        @media(min-width:1440px){
+          :root{--app-topbar-height:80px;--app-sidebar-width:280px}
+          .top-header{padding:0 clamp(30px,2.2vw,48px);gap:24px}
+          .header-left-group{gap:18px}
+          .logo-container{width:46px;height:46px;flex-basis:46px;font-size:23px}
+          .header-title{font-size:20px}
+          .subtitle{font-size:12px}
+          .sidebar-toggle{width:42px;height:42px;font-size:18px}
+          .header-right{gap:18px}
+          .header-date{font-size:13px}
+          .user-avatar-circle{width:35px;height:35px;font-size:13px}
+          .user-name{font-size:13px;max-width:210px}
+          .btn-logout{font-size:13px;padding:11px 15px}
+        }
+        @media(min-width:1800px){
+          :root{--app-topbar-height:86px;--app-sidebar-width:292px}
+          .header-title{font-size:21px}
+          .subtitle{font-size:13px}
+          .header-date,.user-name,.btn-logout{font-size:14px}
+        }
+
     </style>
 </head>
 <body>
