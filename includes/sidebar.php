@@ -54,6 +54,31 @@ $initial = strtoupper(substr(trim($fullName), 0, 1)) ?: 'U';
  html.sidebar-collapsed #appSidebar nav a .icon-main{width:22px;flex:0 0 22px;font-size:16px}
  html.sidebar-collapsed #appSidebar nav a.logout-link{margin-top:18px}
 }
+
+/* Larger desktop monitor typography and navigation targets */
+@media(min-width:1440px){
+ .sidebar-brand{gap:14px;padding:26px 23px 22px}
+ .sidebar-brand-mark{width:42px;height:42px;flex-basis:42px;font-size:20px}
+ .sidebar-brand-copy strong{font-size:16px}
+ .sidebar-brand-copy span{font-size:11px}
+ .user-profile{gap:13px;margin:18px 15px 12px;padding:14px}
+ .user-avatar{width:40px;height:40px;flex-basis:40px;font-size:14px}
+ .user-info .name{font-size:13px}
+ .user-info .role{font-size:11px}
+ .sidebar nav{padding:12px 13px 24px}
+ .menu-title,.sidebar nav button.menu-title{font-size:10px;padding-top:19px}
+ .sidebar nav a{gap:13px;padding:12px 13px;font-size:13px}
+ .sidebar nav a .icon-main{width:19px;flex-basis:19px;font-size:14px}
+ .sidebar-access-note{font-size:11px;padding:12px}
+}
+@media(min-width:1800px){
+ .sidebar-brand-copy strong{font-size:17px}
+ .user-info .name{font-size:14px}
+ .sidebar nav a{font-size:14px;padding:13px 14px}
+ .sidebar nav a .icon-main{font-size:15px}
+ .menu-title,.sidebar nav button.menu-title{font-size:11px}
+}
+
 </style>
 
 <aside class="sidebar" id="appSidebar">
