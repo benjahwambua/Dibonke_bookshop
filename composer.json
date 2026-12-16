@@ -1,0 +1,15 @@
+{
+  "name": "flexiscripthub/dibonke-bookshop",
+  "description": "Dibonke Bookshop retail management system",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "phpoffice/phpspreadsheet": "^1.29"
+  },
+  "config": {
+    "allow-plugins": {
+      "php-http/discovery": true
+    },
+    "sort-packages": true
+  }
+}
