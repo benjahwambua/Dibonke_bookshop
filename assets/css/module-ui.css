@@ -390,3 +390,60 @@ main.content .inventory-stat span{display:block;color:var(--db-muted);font-size:
 main.content .inventory-stat strong{display:block;margin-top:7px;color:var(--db-navy);font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}
 @media(max-width:900px){main.content .inventory-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){main.content .inventory-stats{grid-template-columns:1fr}}
+
+
+/* Large-display readability: scale the interface up on high-resolution desktop
+   screens while leaving laptop, tablet and mobile sizing unchanged. */
+@media (min-width: 1440px) {
+  main.content { padding: clamp(32px, 2.2vw, 46px) clamp(34px, 2.6vw, 54px) 48px; }
+  main.content :is(p, li, label, .muted, .text-muted, .page-head p, .content-header p,
+    .page-heading p, .head p, .pos-title p, .breadcrumbs, .breadcrumb,
+    .toolbar, .filter-form, .filter, .finance-tabs a, .inventory-note) {
+    font-size: 14px;
+  }
+  main.content :is(.btn, button, input, select, textarea) { font-size: 14px; }
+  main.content :is(.field label, .form-grid label, .filter label, .filter-form label,
+    .panel form>label, .modal-box label) { font-size: 13px; }
+  main.content :is(.field input, .field select, .form-grid input, .form-grid select,
+    .toolbar input, .toolbar select, .filter-form input, .filter-form select,
+    .filter input, .filter select, .modal-box input, .modal-box select,
+    .modal-box textarea) { min-height: 44px; font-size: 14px; }
+  main.content table :is(th, td) { font-size: 13px; }
+  main.content table.table thead th,
+  main.content .table-card table thead th { font-size: 12px; padding: 14px 15px; }
+  main.content table.table tbody td,
+  main.content .table-card table tbody td { font-size: 14px; padding: 14px 15px; }
+  main.content .btn { min-height: 42px; padding: 10px 16px; }
+  main.content .panel, main.content .table-card { padding: 21px; }
+  .dashboard-welcome { padding: 30px 34px; }
+  .dashboard-welcome p, .dashboard-date { font-size: 14px; }
+  .dashboard-eyebrow { font-size: 11px; }
+  .dashboard-kpi { padding: 22px 23px; }
+  .dashboard-kpi .kpi-top { font-size: 13px; }
+  .dashboard-kpi>small { font-size: 12px; }
+  .dashboard-section-heading h2 { font-size: 17px; }
+  .dashboard-section-heading p { font-size: 13px; }
+  .shortcut-card { padding: 17px; }
+  .shortcut-card strong { font-size: 13px; }
+  .shortcut-card small { font-size: 11px; }
+  .dashboard-table th { font-size: 11px; }
+  .dashboard-table td { font-size: 12px; padding: 14px 10px; }
+  .financial-line span { font-size: 12px; }
+  .financial-line strong { font-size: 19px; }
+  main.content .pos-wrap { font-size: 14px; }
+}
+
+@media (min-width: 1800px) {
+  main.content { padding-left: clamp(48px, 3vw, 72px); padding-right: clamp(48px, 3vw, 72px); }
+  main.content :is(p, li, label, .muted, .text-muted, .toolbar, .filter-form,
+    .filter, .finance-tabs a, .inventory-note) { font-size: 15px; }
+  main.content :is(.btn, button, input, select, textarea) { font-size: 15px; }
+  main.content table :is(th, td) { font-size: 14px; }
+  main.content table.table tbody td,
+  main.content .table-card table tbody td { font-size: 15px; }
+  .dashboard-welcome p, .dashboard-date { font-size: 15px; }
+  .dashboard-kpi .kpi-top { font-size: 14px; }
+  .dashboard-section-heading h2 { font-size: 18px; }
+  .shortcut-card strong { font-size: 14px; }
+  .shortcut-card small { font-size: 12px; }
+}
