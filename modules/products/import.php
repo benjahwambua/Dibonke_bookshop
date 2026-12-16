@@ -110,6 +110,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($action === 'preview') {
+        unset($_SESSION['product_import_preview']);
+        $preview = null;
         try {
             if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== UPLOAD_ERR_OK) {
                 throw new RuntimeException('Choose an Excel file to upload.');
