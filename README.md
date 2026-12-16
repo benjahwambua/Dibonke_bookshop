@@ -30,6 +30,10 @@ The application is being adapted for a general bookshop and retail operation. It
 
 > The initial repository copy is an architectural starting point, not a claim that all alcohol-distribution terminology and workflows have already been converted. The next development stage is to adapt and validate each module for bookshop and general retail use.
 
+## Excel product import
+
+Products can be uploaded in bulk from an Excel .xlsx workbook under **Products → Import Products**. From the project folder, run `composer install` to install PhpSpreadsheet before using the importer. See [docs/EXCEL_PRODUCT_IMPORT.md](docs/EXCEL_PRODUCT_IMPORT.md) for the template columns, validation rules and import workflow.
+
 ## Security notes
 
 - Never commit live payment credentials, production passwords, or customer data.
