@@ -90,20 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['template'])) {
     }
     $sheet->freezePane('A2');
     $sheet->getStyle('A1:T1')->getFont()->setBold(true);
-    $sheet->setCellValue('A2', 'Example: Exercise Book A4');
-    $sheet->setCellValue('B2', 'Stationery');
-    $sheet->setCellValue('H2', 'Exercise Books');
-    $sheet->setCellValue('K2', 'Piece');
-    $sheet->setCellValue('L2', 'Dozen');
-    $sheet->setCellValue('M2', 12);
-    $sheet->setCellValue('N2', 35);
-    $sheet->setCellValue('O2', 50);
-    $sheet->setCellValue('P2', 45);
-    $sheet->setCellValue('Q2', 100);
-    $sheet->setCellValue('R2', 10);
-    $sheet->setCellValue('S2', 550);
-    $sheet->setCellValue('T2', 500);
-    $sheet->getStyle('A2:T2')->getFont()->getColor()->setARGB('FF64748B');
+    // Keep the Products sheet empty so sample data can never be imported by accident.
     if (ob_get_length()) ob_end_clean();
     header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     header('Content-Disposition: attachment; filename="dibonke_products_template.xlsx"');
@@ -172,8 +159,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $barcode = normalizeProductBarcode($values['barcode'] ?? '');
                     foreach (['sku'=>$sku,'barcode'=>$barcode,'isbn'=>$isbn] as $field=>$identifier) {
                         if ($identifier !== null) {
-                            if (isset($seen[$field][$identifier])) throw new RuntimeException(strtoupper($field) . ' is repeated in this spreadsheet.');
-                            $seen[$field][$identifier] = true;
+                            $seenKey = strtolower($identifier);
+                            if (isset($seen[$field][$seenKey])) throw new RuntimeException(strtoupper($field) . ' is repeated in this spreadsheet.');
+                            $seen[$field][$seenKey] = true;
                             importCheckIdentifier($conn, $field, $identifier, strtoupper($field));
                         }
                     }
@@ -196,6 +184,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $brand = $values['brand'] ?? '';
                     $supplier = $values['supplier'] ?? '';
                     if (strlen($author)>160 || strlen($publisher)>160 || strlen($category)>100 || strlen($brand)>100 || strlen($supplier)>150) throw new RuntimeException('One or more text fields exceed the database field limit.');
+                    foreach ([['categories','category_name',$category,'categories','Category'],['brands','brand_name',$brand,'brands','Brand'],['suppliers','supplier_name',$supplier,'suppliers','Supplier']] as $master) {
+                        if ($master[2] === '') continue;
+                        $masterCheck = $conn->prepare("SELECT status FROM " . $master[0] . " WHERE LOWER(" . $master[1] . ") = LOWER(?) LIMIT 1");
+                        $masterCheck->execute([$master[2]]);
+                        $masterStatus = $masterCheck->fetchColumn();
+                        if ($masterStatus !== false && $masterStatus !== 'Active') throw new RuntimeException($master[4] . ' "' . $master[2] . '" is inactive.');
+                        if ($masterStatus === false && !hasModulePermission($master[3], 'create')) throw new RuntimeException('You do not have permission to create ' . strtolower($master[4]) . ' "' . $master[2] . '".');
+                    }
                     $row += [
                         'product_name'=>$name,'product_type'=>$type,'isbn'=>$isbn,'author'=>$author,'publisher'=>$publisher,
                         'sku'=>$sku,'barcode'=>$barcode,'category'=>$category,'brand'=>$brand,'supplier'=>$supplier,
