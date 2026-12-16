@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/product_helpers.php';
@@ -14,10 +18,6 @@ if (!is_file($autoload)) {
     exit('Excel import requires PhpSpreadsheet. Run composer install in the Dibonke project folder, then reload this page.');
 }
 require_once $autoload;
-
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 $pageTitle = 'Import Products';
 $flash = '';
