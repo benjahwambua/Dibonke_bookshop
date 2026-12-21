@@ -17,8 +17,8 @@ Before a fresh installation can be declared ready, the project still needs to:
 | File | Purpose | Important dependency |
 |---|---|---|
 | `base_schema.sql` | Core Dibonke tables and starter settings/categories, including the current Products fields | Import first into a new, empty `dibonke_bookshop_db` database |
-| `dibonke_products_inventory.sql` | Additive product type and ISBN extension | Requires an existing `products` table |
-| `dibonke_book_metadata.sql` | Adds separate optional author and publisher fields for book catalogue records | Apply after `dibonke_products_inventory.sql`; requires `products` and its ISBN column |
+| `dibonke_products_inventory.sql` | Legacy additive product type and ISBN extension; on the current base schema its guarded checks should be no-ops | Requires an existing `products` table |
+| `dibonke_book_metadata.sql` | Legacy additive author and publisher extension; on the current base schema its guarded checks should be no-ops | Requires an existing `products` table and ISBN column |
 | `dibonke_product_images.sql` | Adds the optional `products.image_path` column used by product image uploads and POS/catalogue thumbnails | Requires an existing `products` table; idempotent column check |
 | `price_lists.sql` | Standard/wholesale price lists and product price tiers | Requires `products`, `customers` and `sales` |
 | `supply_chain_mpesa.sql` | Purchase orders, goods receipts, supplier payments and M-PESA transaction storage | Requires base `users`, `suppliers` and `settings` tables |
@@ -43,13 +43,13 @@ The preflight script is read-only: it uses SELECTs against `information_schema` 
 
 1. Create a new empty MariaDB database named `dibonke_bookshop_db` with `utf8mb4`.
 2. Import `base_schema.sql` first.
-3. Import `dibonke_products_inventory.sql` (idempotent; the base schema already includes the product type, ISBN column and unique ISBN index).
+3. Optionally run `dibonke_products_inventory.sql` to retain compatibility with older Dibonke databases; on a fresh database created from the current base schema, its guarded column and index checks should leave the existing definitions unchanged.
 4. Import `price_lists.sql`.
 5. Import `supply_chain_mpesa.sql`.
 6. Apply remaining Dibonke extensions in their documented dependency order; inspect the schema first and do not blindly re-import non-idempotent migrations.
 7. Create the initial administrator with `php database/create_super_admin.php` from the project root. The helper is CLI-only and prompts for the password; never commit generated credentials.
 
-The base `products` table includes product type, optional ISBN/author/publisher, flexible category references, SKU/barcode, sale and purchase units, package conversion, stock and reorder quantities, prices and optional image path. `dibonke_products_inventory.sql` adds the unique ISBN index when applied.
+The base `products` table includes product type, optional ISBN/author/publisher, flexible category references, SKU/barcode, sale and purchase units, package conversion, stock and reorder quantities, prices and optional image path. It also defines unique indexes for SKU, barcode and ISBN. The legacy `dibonke_products_inventory.sql` migration conditionally adds product type, ISBN and its unique index only when missing; it does not need to be treated as the source of those fields for a fresh install.
 
 ## Products and inventory contract
 
