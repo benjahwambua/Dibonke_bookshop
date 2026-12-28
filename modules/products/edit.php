@@ -83,10 +83,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!in_array($unit, $allowedUnits, true) || ($purchaseUnit !== '' && !in_array($purchaseUnit, $allowedUnits, true))) throw new RuntimeException('Choose a sale and purchase unit from the available unit list.');
         $unitsPerPurchaseRaw = trim((string)($_POST['units_per_purchase'] ?? ''));
     $unitsPerPurchase = $unitsPerPurchaseRaw === '' ? 1 : (preg_match('/^\d+$/', $unitsPerPurchaseRaw) ? (int)$unitsPerPurchaseRaw : 0);
-        $bulkPriceRaw = trim((string)($_POST['bulk_selling_price'] ?? ''));
-        $bulkSellingPrice = $bulkPriceRaw === '' ? null : (float)$bulkPriceRaw;
-        $bulkWholesaleRaw = trim((string)($_POST['bulk_wholesale_price'] ?? ''));
-        $bulkWholesalePrice = $bulkWholesaleRaw === '' ? null : (float)$bulkWholesaleRaw;
+        $bulkSellingPrice = normalizeOptionalProductPrice($_POST['bulk_selling_price'] ?? '', 'bulk selling price');
+        $bulkWholesalePrice = normalizeOptionalProductPrice($_POST['bulk_wholesale_price'] ?? '', 'bulk wholesale price');
         if ($purchaseUnit === '') {
             // No separate supplier pack was selected: the sale unit is also
             // the purchase unit, so one purchase unit equals one stock unit.
