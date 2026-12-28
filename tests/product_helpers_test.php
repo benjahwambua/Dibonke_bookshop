@@ -78,5 +78,22 @@ expectProductHelperException(
     'rejects a barcode longer than the database column'
 );
 
+
+checkProductHelper(normalizeOptionalProductPrice('', 'bulk selling price') === null, 'allows an optional bulk price to be blank');
+checkProductHelper(normalizeOptionalProductPrice('125.50', 'bulk selling price') === 125.5, 'accepts a valid optional bulk price');
+checkProductHelper(normalizeOptionalProductPrice('0', 'bulk wholesale price') === 0.0, 'accepts zero as an explicit optional price');
+expectProductHelperException(
+    static function (): void { normalizeOptionalProductPrice('not-a-price', 'bulk selling price'); },
+    'rejects non-numeric optional bulk prices instead of coercing them to zero'
+);
+expectProductHelperException(
+    static function (): void { normalizeOptionalProductPrice('-1', 'bulk wholesale price'); },
+    'rejects negative optional bulk prices'
+);
+expectProductHelperException(
+    static function (): void { normalizeOptionalProductPrice('1e999', 'bulk selling price'); },
+    'rejects non-finite optional bulk prices'
+);
+
 echo "\nProduct helper tests: {$passed} passed, {$failed} failed.\n";
 exit($failed === 0 ? 0 : 1);
