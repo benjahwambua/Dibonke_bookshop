@@ -159,3 +159,23 @@ function generateProductSku(PDO $conn, string $productType, string $productName,
 
     throw new RuntimeException('A unique SKU could not be generated. Enter a SKU manually or contact an administrator.');
 }
+
+/**
+ * Validate an optional retail price field without silently coercing invalid
+ * text (for example, "abc") to zero. Blank values remain NULL.
+ */
+function normalizeOptionalProductPrice($value, string $label): ?float
+{
+    $raw = trim((string)$value);
+    if ($raw === '') {
+        return null;
+    }
+    if (!is_numeric($raw)) {
+        throw new RuntimeException('Enter a valid ' . $label . ' or leave it blank.');
+    }
+    $price = (float)$raw;
+    if (!is_finite($price) || $price < 0) {
+        throw new RuntimeException(ucfirst($label) . ' cannot be negative or outside the supported numeric range.');
+    }
+    return $price;
+}
