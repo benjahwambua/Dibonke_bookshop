@@ -466,3 +466,22 @@ main.content .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0
 main.content .settings-panel form>p:last-child{margin:20px 0 0}
 @media(max-width:900px){main.content .user-create-panel .form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){main.content .user-create-panel .form,main.content .settings-grid{grid-template-columns:1fr}main.content .user-create-panel .form>.field,main.content .user-create-panel .form>div{min-width:0}}
+
+
+/* Price-list administration: shared retail layout */
+main.content .price-list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+main.content .price-list-panel{margin-top:18px}
+main.content .price-list-form{display:grid;gap:12px}
+main.content .price-list-form label{display:grid;gap:6px;color:#526277;font-size:11px;font-weight:750}
+main.content .price-list-form input,main.content .price-list-form select,main.content .price-list-form textarea,
+main.content .price-list-inline-form input,main.content .price-list-inline-form select,
+main.content .price-tier-form input{box-sizing:border-box;min-height:38px;width:100%;padding:8px 10px;border:1px solid #d9e1e9;border-radius:8px;background:#fff;color:var(--db-ink);font:inherit;font-size:12px}
+main.content .price-list-inline-form{display:grid;grid-template-columns:1.2fr .8fr 1.4fr .8fr auto;gap:8px;align-items:center;min-width:650px}
+main.content .price-list-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+main.content .price-tier-form{display:flex;align-items:center;gap:7px;min-width:190px}
+main.content .price-tier-form input{max-width:100px}
+main.content .price-list-hint{margin-top:8px;color:var(--db-muted);font-size:11px}
+main.content .empty-state-cell{text-align:center;padding:30px!important;color:var(--db-muted)}
+main.content .price-list-tag{display:inline-flex;align-items:center;padding:5px 9px;border-radius:30px;background:#edf3f8;color:#36536d;font-size:10px;font-weight:800;white-space:nowrap}
+@media(max-width:850px){main.content .price-list-grid{grid-template-columns:1fr}}
+@media(max-width:600px){main.content .price-list-grid{gap:12px}main.content .price-list-inline-form{min-width:620px}}
